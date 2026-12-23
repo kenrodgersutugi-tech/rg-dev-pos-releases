@@ -1,0 +1,66 @@
+[
+  {
+    "name": "RG-Dev-POS-Setup-1.13.0.exe",
+    "size": 122420235,
+    "digest": "b0c837861a3642ab7af98d9f989129fa3eddf84598c4d83dc6bf751936456820",
+    "parts": [
+      "e83f22149d44899a72dbaf8c5e9ab7acd471e7cb",
+      "9d07b3e3b9673ebdb438752bc7a80a432b24fb90",
+      "7b3a7113e8c82d2b8a6e4cffe9ca179069357def",
+      "8e31eb7937868dbceb89ad72f6ea0133f441cd32",
+      "59bc406abc2dc0eceee0bb2a5c85a31bce0ad7c7",
+      "887291ae43b74cd17d3fc2cb7c249064133a7b8d",
+      "eda3cca25239ef517b561a3b74907af37ee24eb7",
+      "81ca4af9324ce07539974a6163b2803746639928",
+      "40a330163e11f95b3df484de97550703f71f9e8a",
+      "0ad522bec83d5b67c842ff0373cdcfb8e8f2b9d9",
+      "733db27c016551e497d491b29d9565f1b28212f6",
+      "32bc5c78938b0e74ade0f667e6a4bc29939c8a96",
+      "feab1601a9b2b612a9044f3b3465a7e5b052a7fe",
+      "1dbd685008eef7035be68375617c2e55a07bb438",
+      "42ac152858e430e0d6639bff1c4ea2076dec1c06",
+      "3965eb16e9c3fc63fa3aaa6bd50e0d16cd1c738a",
+      "143b6eb2a21c97d06276a523219c8a46ba8a8464",
+      "112676a4faec67dba182b474ace0bb53547ef9ca",
+      "92bd26f3787ec1b31b248c216b9fea5def7aecea",
+      "13aabb39ddb2bbda79ed145678d41d5acacabd89",
+      "e68a228be165a883d46bd45594c3d96cf0dccf14",
+      "a8d1b63b30102925d67fcc00c279935ff87d71da",
+      "081e152d3ef3330d7b1d19c4cb6118ecbfe13e0f",
+      "b8e23a1f9a00327e7d7ff00cf3e698b6bf69b0ce",
+      "c194075822c0c5c4526674352149ec38d90f541b",
+      "1aa152d4276b1ced93d5da466d662633177c4788",
+      "a197f17b6328278dddeacb85a69c3654864bc26a",
+      "19272cc7d3f343a81e2400ca38b2d36c2ed70d17",
+      "23d8ad253ba61c122ba0fb99c8b2f91c88decc23",
+      "58ea31ed8dad18b54ccfb250457ced4fd78c5019",
+      "396c475e82f8667670db6e746864719d4ded84c8",
+      "8e7edd00aed8ce5b05fb2276369784066fe03b17",
+      "18aa80be47a6d89ba5a84329e1f348c04b3fbb58",
+      "907a1787fc4cf184ec8d042057b4259f123ba642",
+      "d4dcd62f31ce5faf29c3e4cbf930bb27b81b92b4",
+      "19833d87bdda0fff9651d48420ca1fa1c2f3f52c",
+      "81d8ba58742ba4912a1472adb7c2cccf69794594",
+      "fbea61ddce99bb3c6a41c4b5d45d83398a35beef",
+      "835d4abef923cb08c162d7ed240a482b50829177",
+      "c74881399520e53b0474e892fcb8b816e4206477",
+      "77f885fc41934c8b99ce41f3040c4e56349bf911"
+    ]
+  },
+  {
+    "name": "RG-Dev-POS-Setup-1.13.0.exe.blockmap",
+    "size": 128902,
+    "digest": "d82c7c0a9b2a5810acd2105e7bef3274e1e0f370863476ed62a057354c1e263a",
+    "parts": [
+      "59089e632f13dc0cf25954f57fbf63460e2d53ce"
+    ]
+  },
+  {
+    "name": "latest.yml",
+    "size": 352,
+    "digest": "1ac49ba262250f5ea7da19ad020d8cff104352a95950b9ee84b676275ec6bab7",
+    "parts": [
+      "84b1c920fb379535561530a4627cdca528344bb3"
+    ]
+  }
+]
