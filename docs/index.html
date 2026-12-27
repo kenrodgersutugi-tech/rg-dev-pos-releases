@@ -57,10 +57,13 @@
         <div class="card"><div class="icon">📶</div><h3>Works without internet</h3><p>Everything runs in the shop. Internet is only needed to activate, buy more time, M-Pesa prompts and off-site backups.</p></div>
         <div class="card"><div class="icon">💚</div><h3>M-Pesa</h3><p>Send the payment prompt to the customer's phone with your own Daraja keys, or type the M-Pesa code. Prompted payments count only once Safaricom confirms them.</p></div>
         <div class="card"><div class="icon">📦</div><h3>Stock you can trust</h3><p>Average cost, low-stock list, stock counts with reasons, spreadsheet import, product pictures.</p></div>
-        <div class="card"><div class="icon">👥</div><h3>Staff and approvals</h3><p>Owner, manager and cashier roles. Voids, refunds and big discounts need a reason and a manager PIN.</p></div>
-        <div class="card"><div class="icon">🔒</div><h3>Backed up and private</h3><p>Hourly and daily copies on the computer, plus an encrypted daily copy to your Google Drive, OneDrive or USB.</p></div>
+        <div class="card"><div class="icon">👥</div><h3>Staff and approvals</h3><p>Cashiers need manager approval for sales below cost and short cash counts. Review exceptions in the audit log.</p></div>
+        <div class="card"><div class="icon">🔒</div><h3>Backed up and private</h3><p>Daily and manual backups get a test restore. Set a password and keep another copy on a USB drive or in your cloud folder.</p></div>
         <div class="card"><div class="icon">🧾</div><h3>Your own receipt</h3><p>Your logo, opening hours, a "Pay with M-Pesa" till line and a QR code. 58 or 80 mm paper, straight to the printer.</p></div>
         <div class="card"><div class="icon">🏷️</div><h3>Barcodes &amp; shelf labels</h3><p>Several barcodes per product and pack, in-store barcodes, and shelf labels on A4 sheets or a label printer.</p></div>
+        <div class="card"><div class="icon">📋</div><h3>Suppliers and stock</h3><p>Order packs, receive partial deliveries and track returns, balances and credit notes. See which items need reordering.</p></div>
+        <div class="card"><div class="icon">📒</div><h3>Cashbook and year end</h3><p>Separate shop cash from agency float. Review customer debt by age, count stock and save a closing report.</p></div>
+        <div class="card"><div class="icon">💬</div><h3>Ask Zoe</h3><p>Check prices and sales in English or Kiswahili. Zoe reads local records using each staff member’s permissions.</p></div>
         <div class="card"><div class="icon">📄</div><h3>Business report as PDF</h3><p>A branded A4 report of any period — sales, profit, payment methods, staff and top items — to print or email.</p></div>
       </div>
     </div>
@@ -179,8 +182,8 @@
           <h2>RG Devs Point of Sale for Windows</h2>
           <p>Install it on the shop's main computer. Other computers don't need anything installed.</p>
           <a id="dl-btn" class="btn btn-primary" href="https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/latest">Download for Windows</a>
-          <p class="meta" id="dl-meta">Latest version · Windows 10 and 11 (64-bit) · about 110 MB</p>
-          <p class="meta">Microsoft Store edition: coming soon.</p>
+          <p class="meta" id="dl-meta">Latest version · Windows 10 and 11 (64-bit) · 117 MB</p>
+          <p class="meta">Unsigned Windows installer · <a href="https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/latest">Release notes and checksum</a></p>
           <p class="meta">On a phone? <a href="android.html" style="color:#fff;text-decoration:underline">Get RG Dev POS for Android</a>, with an M-Pesa agent book, staff accounts and a live view for owners.</p>
         </div>
         <div>
@@ -189,7 +192,7 @@
             <li>Windows 10 or 11, 64-bit, 4 GB RAM or more.</li>
             <li>Internet once to activate (a phone hotspot is fine).</li>
             <li>Optional: thermal receipt printer (58 or 80 mm), barcode scanner.</li>
-            <li>Windows may show <i>“Windows protected your PC”</i>: click <b>More info → Run anyway</b>, then <b>Yes</b>.</li>
+            <li>Close the till, save a backup and compare the file’s SHA-256 with the release notes before installation.</li>
           </ul>
           <p id="guide"><a class="btn btn-ghost" href="downloads/RG-Devs-POS-Setup-Guide.pdf">📘 Download the setup guide (PDF)</a></p>
           <p class="muted small">Step by step: install, activate, products, staff, stations, M-Pesa, printing and backups.</p>
@@ -205,8 +208,10 @@
       <details><summary>How many computers can I use?</summary><p>One licence covers the shop's main computer and as many station computers as you like on the same network. A second branch needs its own licence.</p></details>
       <details><summary>Where is my data kept?</summary><p>On your main computer, in your shop. RG Devs never receives your sales, stock, customer or staff records. Backups are encrypted with your own password. See the <a href="privacy.html">privacy policy</a>.</p></details>
       <details><summary>What happens when my licence runs out?</summary><p>You get a reminder a week before. When it ends, the till pauses until you buy more time — your data is kept, and it switches back on as soon as you pay.</p></details>
-      <details><summary>Can I take M-Pesa at the till?</summary><p>Yes. Type the M-Pesa code from the customer's message, or connect your own Safaricom Daraja keys to send the payment prompt to the customer's phone.</p></details>
+      <details><summary>Can I take M-Pesa at the till?</summary><p>Yes. Confirm the payment on your business till and record the code, or connect your own Safaricom Daraja keys to send the payment prompt to the customer's phone.</p></details>
       <details><summary>Which barcode scanners and label printers work?</summary><p>Any USB barcode scanner that types like a keyboard (most do out of the box). Shelf labels print on standard A4 label sheets (24 or 40 per page) on any printer, or on a label printer with 50 × 30 mm or 40 × 25 mm rolls. Receipts work on 58 mm and 80 mm thermal printers.</p></details>
+      <details><summary>How do I check M-Pesa payments at closing?</summary><p>Import a till CSV, Excel sheet or supported M-Pesa Business PDF in Operations. Check missing receipts, amounts and dates. Review fees before posting them to profit reports.</p></details>
+      <details><summary>Can I take cards or submit KRA eTIMS invoices?</summary><p>Record a reference after payment on a separate card terminal. Integrated card processing and direct eTIMS submission are unavailable in this version.</p></details>
       <details><summary>Can I send my accountant a report?</summary><p>Yes. Reports → choose the dates → Export PDF gives a branded A4 business report with sales, profit and loss, payment methods, staff and top items.</p></details>
       <details><summary>How do updates work?</summary><p>The app downloads updates by itself and asks before installing, so it never interrupts a sale.</p></details>
     </div>
@@ -233,7 +238,9 @@ fetch('https://api.github.com/repos/kenrodgersutugi-tech/rg-dev-pos-releases/rel
   .then((r) => (r.ok ? r.json() : Promise.reject()))
   .then((rel) => {
     const exe = (rel.assets || []).find((a) => /\.exe$/i.test(a.name));
-    if (!exe) return;
+    if (rel.draft || rel.prerelease || !/^v\d+\.\d+\.\d+$/.test(rel.tag_name) || !exe || exe.state !== 'uploaded') return;
+    const name = 'RG-Dev-POS-Setup-' + rel.tag_name.slice(1) + '.exe';
+    if (exe.name !== name || exe.browser_download_url !== 'https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/download/' + rel.tag_name + '/' + name || !/^sha256:[0-9a-f]{64}$/.test(exe.digest)) return;
     document.getElementById('dl-btn').href = exe.browser_download_url;
     document.getElementById('dl-btn').textContent = 'Download for Windows (' + rel.tag_name.replace(/^v/, 'version ') + ')';
     document.getElementById('dl-meta').textContent = 'Windows 10 and 11 (64-bit) · ' + Math.round(exe.size / 1048576) + ' MB · released ' + new Date(rel.published_at).toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' });

@@ -7,7 +7,7 @@
   @page { size: A4; margin: 18mm 16mm 20mm; }
   :root { --brand: #0b6e4f; --soft: #e3f2ec; --ink: #14181d; --muted: #5b6673; --line: #dfe5e2; }
   * { box-sizing: border-box; }
-  body { font: 10.5pt/1.55 'Segoe UI', system-ui, Arial, sans-serif; color: var(--ink); margin: 0; }
+  body { font: 10.5pt/1.39 'Segoe UI', system-ui, Arial, sans-serif; color: var(--ink); margin: 0; }
   h1 { font-size: 22pt; margin: 0 0 6pt; }
   h2 { font-size: 15pt; color: var(--brand); margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid var(--soft); }
   h3 { font-size: 11.5pt; margin: 12pt 0 4pt; }
@@ -15,7 +15,7 @@
   ol, ul { margin: 0 0 8pt; padding-left: 16pt; }
   li { margin-bottom: 3pt; }
   .chapter { page-break-before: always; }
-  .shot { border: 1px solid var(--line); border-radius: 6px; margin: 8pt 0 4pt; width: 100%; }
+  .shot { border: 1px solid var(--line); border-radius: 6px; display:block; margin: 6pt auto 4pt; width: 100%; }
   .cap { font-size: 8.5pt; color: var(--muted); margin: 0 0 10pt; }
   .tip { background: var(--soft); border-left: 4px solid var(--brand); padding: 7pt 10pt; border-radius: 4px; margin: 8pt 0; }
   .warn { background: #fff4d6; border-left: 4px solid #c48a00; padding: 7pt 10pt; border-radius: 4px; margin: 8pt 0; }
@@ -31,8 +31,14 @@
   .cover-top p { font-size: 13pt; opacity: 0.92; margin: 0; }
   .cover-shot { margin: 10mm 0; border-radius: 8px; border: 1px solid var(--line); width: 100%; }
   .cover-foot { display: flex; justify-content: space-between; color: var(--muted); font-size: 9.5pt; border-top: 1px solid var(--line); padding-top: 4mm; }
-  .toc li { margin-bottom: 4pt; }
+  .toc li { margin-bottom: 2pt; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .chapter:has(img + p + img) .shot, img[src$="till.jpg"].shot, img[src$="payment.jpg"], img[src$="reports.jpg"], img[src$="about.jpg"] { width:70%; }
+  img[src$="inventory.jpg"], img[src$="stations.jpg"] { width:86%; }
+  @page { @bottom-right {content: "RG Dev POS   /   " counter(page) " of " counter(pages); font: 8pt Arial; color:#64746d;} }
+  @page:first{ @bottom-right {content:none;} }
+  img[src$="reports.jpg"] {width:60%;}
+  img[src$="about.jpg"] {width:55%;}
 </style>
 </head>
 <body>
@@ -44,7 +50,7 @@
     <p>RG Devs Point of Sale — install, activate and start selling</p>
   </div>
   <img class="cover-shot" src="../docs/assets/img/till.jpg" alt="">
-  <div class="cover-foot"><span><b>RG Devs</b> · Meru, Kenya · rgdev.ke@gmail.com</span><span>Version 1.11 · November 2026</span></div>
+  <div class="cover-foot"><span><b>RG Devs</b> · Meru, Kenya · rgdev.ke@gmail.com</span><span>Version 1.14.1 · December 2026</span></div>
 </section>
 
 <section class="chapter">
@@ -64,6 +70,8 @@
     <li>Backups — please don't skip</li>
     <li>Reports and the PDF business report</li>
     <li>Your licence and updates</li>
+    <li>At the counter and in the stockroom</li>
+    <li>Cashbook and year-end review</li>
     <li>Troubleshooting and support</li>
   </ol>
   <div class="tip"><b>How it works in one sentence:</b> one computer in the shop — the <b>main computer</b> — holds all the data and runs the
@@ -84,8 +92,8 @@
 <section class="chapter">
   <h2>2. Install on the main computer</h2>
   <ol>
-    <li>Download the installer from the RG Devs Point of Sale website (<i>Download for Windows</i>), or copy it from a flash drive.</li>
-    <li>Double-click <b>RG Dev POS Setup.exe</b>. If Windows shows <i>“Windows protected your PC”</i>, click <b>More info</b>, then <b>Run anyway</b>.</li>
+    <li>Finish sales, close your shift and back up the shop. Download the installer from the <a href="https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/latest">official release</a>.</li>
+    <li>The installer is unsigned. Verify its SHA-256 against the release notes before opening the Windows EXE.</li>
     <li>Choose <b>Yes</b> when Windows asks for permission. This lets the installer set up the network rule that other computers need.</li>
     <li>When it finishes, RG Devs Point of Sale opens by itself. From now on it starts with Windows and sits by the clock (system tray).</li>
   </ol>
@@ -153,7 +161,7 @@
   <ol>
     <li>Open <b>Till</b>. Scan a barcode, search, or tap a product's price button (e.g. <i>bottle · 60.00</i>).</li>
     <li>Change the quantity or unit in the sale list if needed. Choose a customer for credit or special prices (optional).</li>
-    <li>Press <b>Charge</b>, choose Cash, M-Pesa or Card, enter the amount received and press <b>Complete sale</b>.</li>
+    <li>Press <b>Charge</b>, enter the payment and press <b>Complete sale</b>. Record Card only after separate terminal approval. This release does not process cards or submit eTIMS invoices.</li>
     <li>Print the receipt. The first time, choose your thermal printer in the Windows print window and tick that it should be remembered.</li>
   </ol>
   <img class="shot" src="../docs/assets/img/till.jpg" alt="">
@@ -207,7 +215,7 @@
 
 <section class="chapter">
   <h2>10. M-Pesa at the till</h2>
-  <p>Without any setup, choose <b>M-Pesa</b> as the payment and type the code from the customer's M-Pesa message.</p>
+  <p>Confirm payment on the merchant till, choose <b>M-Pesa</b> and enter the code.</p>
   <p>To send the payment prompt straight to the customer's phone, connect your own Safaricom Daraja account in <i>Settings → M-Pesa</i>:
   Consumer Key, Consumer Secret, Passkey, and your Paybill or Till (with store number). Press <b>Test connection</b>. A payment then counts only
   after Safaricom confirms it.</p>
@@ -248,7 +256,7 @@
 
 <section class="chapter">
   <h2>13. Reports and the PDF business report</h2>
-  <p><i>Reports</i> shows sales, transactions, profit estimate, payments by method (cash should match the drawer), sales by staff member and top
+  <p><i>Reports</i> shows sales, transactions, profit estimate, payments by method (check Till for cash movements), sales by staff member and top
   items, for any date range. <i>Controls report</i> lists voids, refunds, discounts, price changes, reprints and removed lines.</p>
   <img class="shot" src="../docs/assets/img/reports.jpg" alt="">
   <p class="cap">Reports for the day.</p>
@@ -269,7 +277,46 @@
 </section>
 
 <section class="chapter">
-  <h2>15. Troubleshooting and support</h2>
+  <h2>15. At the counter and in the stockroom</h2>
+  <p>Open <b>Operations</b> on the primary PC or a paired till. Staff see the tools their role permits. Give each cashier a separate login.</p>
+  <h3>Reconcile the shop till</h3>
+  <ol>
+    <li>Export complete trading days for the shop’s M-Pesa account. Keep the agency statement separate. Choose a file up to 5 MB, either a CSV or Excel sheet with up to 10,000 rows or an unlocked, text-based M-Pesa Business <i>All Transactions</i> PDF of up to 100 pages.</li>
+    <li>In <b>M-Pesa</b>, preview the file. Spreadsheet columns should include the receipt code, completion date and amount paid in. Include status, withdrawn amount, transaction description and fees when available. Check the totals against the original.</li>
+    <li>Compare receipts by code, amount and Kenya date. Look for missing sales, missing deposits, duplicate references and reversals. Check partial days against the source. A match does not confirm a payment in real time.</li>
+    <li>Save the comparison. Post only shop fees you have not already recorded in Expenses. Overlapping statements cannot post the same fee code twice. Reverse a mistaken posting on its original saved comparison and give the reason.</li>
+  </ol>
+  <h3>Receive goods and pay suppliers</h3>
+  <p>Enter the opening balance once. Print a purchase order with the cost per pack. If two of three cartons arrive at KSh 800 each, receive two. The supplier balance increases by KSh 1,600. Leave the third on order or close it. Enter each delivery only once.</p>
+  <p>Reject damage at the door. For goods already received, open the original delivery and record a return against its credit note. The return reduces stock and supplier debt. Use a separate credit note only for a different adjustment. Record actual payments separately.</p>
+  <h3>Protect margin and collect debts</h3>
+  <p>Check the buying cost after discounts. A cashier needs approval to sell below cost. For a credit customer, set a deadline in <b>Accounts → Terms</b>. Record payments when received. To return part of a sale, open the original receipt and enter the returned quantity.</p>
+  <div class="tip">A KSh 1,000 credit sale less a KSh 300 repayment and a KSh 200 return leaves KSh 500 to collect. Check the account before handing over any cash.</div>
+</section>
+<section class="chapter">
+  <h2>16. Cashbook and year-end review</h2>
+  <h3>Keep agency and shop money separate</h3>
+  <p>Use <b>Operations → Cashbook</b> to record each movement once. Only enter a drawer movement when your shift is open. Enter a reason or reference so the person closing the shop can trace the cash.</p>
+  <table>
+    <tr><th>What happened</th><th>What to record</th></tr>
+    <tr><td>The owner funds the agency</td><td>Owner to agency cash or e-float, according to where the money went.</td></tr>
+    <tr><td>A customer deposits KSh 500</td><td>Move KSh 500 from e-float to agency cash.</td></tr>
+    <tr><td>A customer withdraws KSh 500</td><td>Move KSh 500 from agency cash to e-float.</td></tr>
+    <tr><td>The agent earns commission</td><td>Record commission when received. Record the cost of getting float as an agency expense.</td></tr>
+    <tr><td>Money leaves the shop drawer</td><td>Transfer drawings to Owner. Record shop spending in Expenses and select the actual cash source.</td></tr>
+  </table>
+  <p>At shift end, count physical money. Include cash repayments and deduct change, cash refunds, drawer payments and cash transferred out. Explain any shortage and ask a manager to approve it.</p>
+  <h3>Count stock and save the closing report</h3>
+  <ol>
+    <li>Pause trading and refresh <b>Operations → Year end</b>. Print the count sheets or download a count CSV. Use base units for each product. Leave unchecked quantities blank. Preview the CSV in Inventory before applying it.</li>
+    <li>Check customer balances by age against agreed deadlines. The report applies payments to older debts first. Review overdue customers, supplier credits and unclosed drawers.</li>
+    <li>Compare the estimated profit with your books. Enter missing costs, expenses and fees once. The report includes stock reductions recorded from 1.14.1 onwards. Owner transfers and agency income stay separate.</li>
+    <li>Save a snapshot, export the report and make a fresh backup. Check the test restore and keep a copy off the computer. Saving the report leaves trading open.</li>
+  </ol>
+  <div class="tip"><b>Ask Zoe</b> reads the shop records your role can access. Try “Mauzo ya leo”, then “Na jana?” or “What should I reorder?” Review pack sizes and seasonal demand before placing an order.</div>
+</section>
+<section class="chapter">
+  <h2>17. Troubleshooting and support</h2>
   <table>
     <tr><th>Problem</th><th>What to do</th></tr>
     <tr><td>“Already running” when opening the app</td><td>It is already open by the clock. Click its icon there. If another edition is running, quit it first.</td></tr>
