@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect phones and tablets | RG Dev POS 1.15.0</title>
+<meta name="description" content="Pair shop phones with your Windows till using HTTPS over local Wi-Fi or an optional Cloudflare Access connection.">
+<link rel="icon" href="favicon.ico">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1d342d;background:#f4f8f6;font:17px/1.62 system-ui,sans-serif}
+header{background:#10392f;color:white}header>div,main{width:min(850px,100%);padding:22px clamp(18px,5vw,52px);margin:auto}
+header>div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header a{color:white;text-decoration:none;font-weight:bold}
+main{background:white;padding-bottom:60px}
+h1,h2{line-height:1.16;color:#10392f;letter-spacing:-.035em}h1{font-size:clamp(2rem,5vw,3rem)}
+h2{border-top:1px solid #cfe0d6;padding-top:25px;margin-top:32px}
+li{padding-left:5px;margin:0 0 16px}li::marker{color:#05694a;font-weight:bold}
+a{color:#075f43;text-underline-offset:3px}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 24px}nav a{background:#e3f3ec;border-radius:8px;padding:10px 14px;font-size:15px;font-weight:650;text-decoration:none}
+strong,code{overflow-wrap:anywhere}
+.notice{padding:15px;background:#fff4df;border-left:4px solid #d08f22;border-radius:4px}
+@media print{header,nav{display:none}body,main{background:white;color:black;font-size:10.5pt;padding:0}li{break-inside:avoid}h2{break-after:avoid}}
+</style></head>
+<body><header><div><a href="./#download">← RG Dev POS</a><span>Windows 1.15.0</span></div></header>
+<main><nav><a href="#wifi">Shop Wi-Fi</a><a href="#online">Online access</a><a href="#support">Planning</a></nav>
+<h1>Connect a phone to RG Dev POS</h1>
+<p>The Windows primary owns the shop database and submits Daraja requests. A phone is a second till with the same role checks as a PC. Refresh reports for current totals. Keep the primary running, with sleep disabled during trading. A connection is required to read or write shop data. There is no second copy of the business in a shared cloud database. Online access exposes POS workflows and permitted exports only. Windows folders and backups are excluded.</p>
+<h2 id="wifi">Shop Wi-Fi</h2>
+<ol>
+<li>Keep the primary on a trusted private network. In <strong>Settings → Stations → Shop Wi-Fi</strong>, choose the address on the same network as the phone. Reserve the primary's address in the router to avoid pairing again after an IP change. The friendly address works where local name resolution is available.</li>
+<li>Use an administrator-managed device for local certificate installation. Expand <strong>First device setup</strong>. Transfer only the public shop CA certificate from the primary by a verified channel, or use the certificate-only code on a trusted local network and verify its SHA-256 fingerprint against the primary before trusting it. The HTTP helper never serves POS data. If the device cannot verify the certificate, use a managed installation or the online method. Never copy private key files or bypass a browser warning.</li>
+<li>On Android, use the security settings to install a CA certificate. On iPhone, install the verified profile and enable trust under General → About → Certificate Trust Settings. A trusted root affects the entire device. Remove it on retirement and use online mode for unmanaged personal devices.</li>
+<li>Scan <strong>Open secure POS</strong>. Verify the HTTPS address matches the primary. If it does not open, check the Windows private-network firewall, correct Wi-Fi and guest client isolation. Do not open router ports.</li>
+<li>In Chrome for Android, choose Install app or Add to Home screen. On iPhone, use Safari → Share → Add to Home Screen. Open the installed icon before requesting access. Different addresses and separate browser storage may need separate approvals.</li>
+<li>Enter a recognisable name. Check the six digits directly with the administrator, who enters them under <strong>Settings → Stations</strong> on the primary. Codes expire after 30 minutes. Restrict the station's allowed roles if needed. Every user signs in separately. Administrators retain the existing owner role exception.</li>
+</ol>
+<h2 id="online">Online setup for one shop</h2>
+<p class="notice"><b>Before switching on</b> Cloudflare handles HTTPS traffic and sign-in for this shop address. The PC saves the verified email and a link to the identity for each approved or pending online device. Keep exports on managed devices and review who may see customer records before enabling remote access.</p>
+<p>Online access starts off. Set up a separate hostname, Cloudflare Access application, audience and tunnel per shop. Keep ownership of the domain, account and connectors clear. There is no automatic fee collection or subscription in the POS.</p>
+<ol>
+<li>Use a hostname under a domain managed by Cloudflare. Before publishing any route, create a self-hosted Access application covering the entire hostname, including API paths. Allow only individually named staff and administrators. Use a login method with MFA where available. Avoid public, bypass and service-token policies. Enforce HTTPS and bypass caching for this hostname. Preserve cookies, Host, X-Forwarded-Proto and the Access assertion.</li>
+<li>In Cloudflare Tunnel, create a dedicated tunnel and follow the Windows service instructions on the primary. Keep the installation token private. Route the hostname to <strong>http://127.0.0.1:4782</strong> on the same PC. This is a loopback-only hop. Leave Host unchanged. Enable Access validation in the connector where available. Never route to the trusted POS or certificate helper ports 4780 and 4781. Never forward any of these ports through a router.</li>
+<li>As Administrator on the primary, open <strong>Settings → Stations → Online</strong>. Enter just the hostname, the team name before <code>.cloudflareaccess.com</code> and the 64-character application AUD. Choose <strong>Enable connector and show QR</strong>. Enabling the connector confirms only the local listener. Cloudflare settings and connectivity still require the next check.</li>
+<li>Turn Wi-Fi off on a test phone. Scan the online QR. Confirm that Access requests authentication, a non-allowed account cannot proceed and an allowed account sees the shop pairing screen. Install, pair and sign in as above. Check the displayed email and code directly with the intended employee. Repeat using a restricted cashier. Verify a permitted report and confirm that backup and key management are unavailable.</li>
+<li>Use a test till and sandbox credentials for the first payment check. Select M-Pesa at checkout, enter the customer's number and send once. Check that a cancelled prompt does not complete a sale. Confirm the receipt and stock for a completed sale. Following an interruption, check Sales and the M-Pesa request history on the primary before retrying. LAN trading does not require internet, but STK and remote access do.</li>
+<li>Revoke individual devices in Stations. For lost phones or departing staff also disable their account and revoke their Access sessions. Turning off online mode revokes all online devices. Remove the tunnel route and service if retiring it. Re-enabling or restoring a shop requires fresh online approvals. LAN stations remain separate.</li>
+</ol>
+<h2 id="support">Capacity and support</h2>
+<p>Cloudflare carries requests. The PC's disk, CPU, upstream connection and backup plan determine capacity. Test peak concurrent tills and reporting on each client's hardware. Budget for the domain, connectivity, support and any seats outside the current free allowance. Exports saved to a phone are outside the app's control. Require screen locks and manage those files accordingly.</p>
+<p><a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/">Cloudflare tunnel setup</a> · <a href="https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/">Access validation</a> · <a href="https://www.cloudflare.com/plans/zero-trust-services/">Cloudflare plans</a> · <a href="https://support.apple.com/en-us/102390">Apple certificate trust</a></p>
+
+</main></body></html>

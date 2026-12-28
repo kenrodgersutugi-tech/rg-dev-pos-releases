@@ -34,7 +34,7 @@
       <div>
         <div class="eyebrow">Point of sale for Kenyan shops</div>
         <h1>Keep selling — even when the internet is down.</h1>
-        <p class="lead">RG Devs Point of Sale runs your till, stock, staff and reports on one Windows computer. Other computers in the shop connect over Wi-Fi with just a browser. Take M-Pesa, print receipts and back up automatically.</p>
+        <p class="lead">RG Devs Point of Sale runs your till, stock, staff and reports on one Windows computer. Approved PCs, tablets and phones can join over Wi-Fi. Take M-Pesa, print receipts and back up automatically.</p>
         <div class="ctas">
           <a class="btn btn-primary" href="#download">Download free trial</a>
           <a class="btn btn-ghost" href="downloads/RG-Devs-POS-Setup-Guide.pdf">Setup guide (PDF)</a>
@@ -54,7 +54,7 @@
       </div>
       <div class="grid grid-3">
         <div class="card"><div class="icon">⚡</div><h3>Fast till</h3><p>Scan barcodes anywhere on the till or tap products. Sell by the piece, packet, carton or kilo — stock adjusts correctly every time.</p></div>
-        <div class="card"><div class="icon">📶</div><h3>Works without internet</h3><p>Everything runs in the shop. Internet is only needed to activate, buy more time, M-Pesa prompts and off-site backups.</p></div>
+        <div class="card"><div class="icon">📶</div><h3>Works without internet</h3><p>Keep selling on the shop network during internet outages. Online stations, M-Pesa prompts, activation and off-site services require internet.</p></div>
         <div class="card"><div class="icon">💚</div><h3>M-Pesa</h3><p>Send the payment prompt to the customer's phone with your own Daraja keys, or type the M-Pesa code. Prompted payments count only once Safaricom confirms them.</p></div>
         <div class="card"><div class="icon">📦</div><h3>Stock you can trust</h3><p>Average cost, low-stock list, stock counts with reasons, spreadsheet import, product pictures.</p></div>
         <div class="card"><div class="icon">👥</div><h3>Staff and approvals</h3><p>Cashiers need manager approval for sales below cost and short cash counts. Review exceptions in the audit log.</p></div>
@@ -123,11 +123,12 @@
       <div class="feature-row flip">
         <div>
           <div class="eyebrow">Many counters, one shop</div>
-          <h2>Add more computers in minutes</h2>
+          <h2>Connect phones, tablets and computers</h2>
           <ul>
-            <li>One main computer holds the data; others use Chrome or Edge on the same Wi-Fi.</li>
-            <li>Each station is approved with a 6-digit code — strangers can't connect.</li>
-            <li>Limit a station to certain roles, e.g. the consultation room to clinicians.</li>
+            <li>Open Settings → Stations on the main PC. Set up trust, scan the HTTPS code and add the app to your phone.</li>
+            <li>Check the six digits on the phone, approve the station and sign in with your own account.</li>
+            <li>Use the same Wi-Fi for local access. Optional online access uses Cloudflare Access and requires the shop PC to be online.</li>
+            <li><a href="phone-stations.html">Read the phone setup guide</a></li>
           </ul>
         </div>
         <div class="shot"><img src="assets/img/stations.webp" width="1600" height="1000" alt="Settings, Stations: approve a new station with its code" loading="lazy"></div>
@@ -194,7 +195,7 @@
             <li>Optional: thermal receipt printer (58 or 80 mm), barcode scanner.</li>
             <li>Close the till, save a backup and compare the file’s SHA-256 with the release notes before installation.</li>
           </ul>
-          <p id="guide"><a class="btn btn-ghost" href="downloads/RG-Devs-POS-Setup-Guide.pdf">📘 Download the setup guide (PDF)</a></p>
+          <p id="guide"><a class="btn btn-ghost" href="downloads/RG-Devs-POS-Setup-Guide.pdf">📘 Download the setup guide (PDF)</a> <a class="btn btn-ghost" href="phone-stations.html">Connect a phone</a></p>
           <p class="muted small">Step by step: install, activate, products, staff, stations, M-Pesa, printing and backups.</p>
         </div>
       </div>
@@ -204,7 +205,7 @@
   <section id="faq" class="alt">
     <div class="wrap">
       <div class="section-head"><div class="eyebrow">Questions</div><h2>Frequently asked</h2></div>
-      <details><summary>Does it need internet to sell?</summary><p>No. Selling, stock and reports all work offline. Internet is used to activate or buy the licence, for M-Pesa prompts, off-site backups and updates.</p></details>
+      <details><summary>Does it need internet to sell?</summary><p>No. Selling, stock and reports all work offline. Internet is used to activate or buy the licence, for M-Pesa prompts, remote stations, off-site backups and updates.</p></details>
       <details><summary>How many computers can I use?</summary><p>One licence covers the shop's main computer and as many station computers as you like on the same network. A second branch needs its own licence.</p></details>
       <details><summary>Where is my data kept?</summary><p>On your main computer, in your shop. RG Devs never receives your sales, stock, customer or staff records. Backups are encrypted with your own password. See the <a href="privacy.html">privacy policy</a>.</p></details>
       <details><summary>What happens when my licence runs out?</summary><p>You get a reminder a week before. When it ends, the till pauses until you buy more time — your data is kept, and it switches back on as soon as you pay.</p></details>
