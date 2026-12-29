@@ -54,7 +54,7 @@
       </div>
       <div class="grid grid-3">
         <div class="card"><div class="icon" aria-hidden="true">📄</div><h3>Quotations and proformas</h3><p>Prepare a priced offer and print it for your client. Once accepted, bring the items back to the till without typing them again.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true">📋</div><h3>Packing lists</h3><p>Print quantities, units, prices and totals with a checklist. The sheet is clearly marked “Not proof of purchase”. Only a completed sale changes stock.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">📋</div><h3>Packing lists</h3><p>Tick items while packing on a phone or PC. Progress is saved per line and prints with the quantities, prices and total. The sheet is clearly marked “Not proof of purchase”. Only a completed sale changes stock.</p></div>
         <div class="card"><div class="icon" aria-hidden="true">🚚</div><h3>Delivery notes</h3><p>Assign a driver and record each handover against the receipt. See how much of each item is still due after a partial delivery.</p></div>
         <div class="card"><div class="icon" aria-hidden="true">📲</div><h3>M-Pesa payment inbox</h3><p>Match a waiting sale to a confirmed prompt on that till. Direct Till and PayBill notifications require a connected merchant feed and an independent payment check.</p></div>
         <div class="card"><div class="icon">⚡</div><h3>Fast till</h3><p>Scan barcodes anywhere on the till or tap products. Sell by the piece, packet, carton or kilo — stock adjusts correctly every time.</p></div>
@@ -77,13 +77,14 @@
     <div class="wrap">
       <div class="feature-row flip">
         <div>
-          <div class="eyebrow">New in version 1.16.0</div>
+          <div class="eyebrow">New in version 1.16.1</div>
           <h2>From the first quote to the last delivery</h2>
-          <p>A customer orders ten bags of cement. Send a quotation, print the packing list and sell the order once. When the driver delivers six, the delivery note shows four still due.</p>
+          <p>A customer orders ten bags of cement. Prepare a quotation, tick each packed line and sell the order once. When the driver delivers six, the delivery note shows four still due.</p>
           <p><strong>A packing list is not proof of purchase.</strong> Stock changes only at checkout.</p>
-          <a href="https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/tag/v1.16.0">Read the release notes</a>
+          <p><a href="assets/img/packing-phone-1161.png">See the phone checklist</a></p>
+          <a href="https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/tag/v1.16.1">Read the release notes</a>
         </div>
-        <div class="shot"><img src="assets/img/packing-116.png" width="1600" height="964" alt="Two bags on a sample packing list before checkout, with quantities and total value" loading="lazy"></div>
+        <div class="shot"><img src="assets/img/packing-1161.png" width="1600" height="964" alt="Sample packing list showing a tick for two bags of cement and the order value" loading="lazy"></div>
       </div>
       <div class="feature-row">
         <div>
@@ -196,8 +197,8 @@
           <div class="eyebrow" style="color:#bfe3d4">Download</div>
           <h2>RG Devs Point of Sale for Windows</h2>
           <p>Install it on the shop's main computer. Other computers don't need anything installed.</p>
-          <a id="dl-btn" class="btn btn-primary" href="https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/download/v1.16.0/RG-Dev-POS-Setup-1.16.0.exe">Download for Windows (version 1.16.0)</a>
-          <p class="meta" id="dl-meta">Version 1.16.0 · Windows 10 and 11 (64-bit) · 117 MB · 29 December 2026</p>
+          <a id="dl-btn" class="btn btn-primary" href="https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/download/v1.16.1/RG-Dev-POS-Setup-1.16.1.exe">Download for Windows (version 1.16.1)</a>
+          <p class="meta" id="dl-meta">Version 1.16.1 · Windows 10 and 11 (64-bit) · 117 MB · 29 December 2026</p>
           <p class="meta">Unsigned Windows installer · <a href="https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/latest">Release notes and checksum</a></p>
           <p class="meta">On a phone? <a href="android.html" style="color:#fff;text-decoration:underline">Get RG Dev POS for Android</a>, with an M-Pesa agent book, staff accounts and a live view for owners.</p>
         </div>
@@ -255,7 +256,7 @@ fetch('https://api.github.com/repos/kenrodgersutugi-tech/rg-dev-pos-releases/rel
     const exe = (rel.assets || []).find((a) => /\.exe$/i.test(a.name));
     if (rel.draft || rel.prerelease || !/^v\d+\.\d+\.\d+$/.test(rel.tag_name) || !exe || exe.state !== 'uploaded') return;
     const version = rel.tag_name.slice(1).split('.').map(n=>n.padStart(8,'0')).join('');
-    if (version < '1.16.0'.split('.').map(n=>n.padStart(8,'0')).join('')) return;
+    if (version < '1.16.1'.split('.').map(n=>n.padStart(8,'0')).join('')) return;
     const name = 'RG-Dev-POS-Setup-' + rel.tag_name.slice(1) + '.exe';
     if (exe.name !== name || exe.browser_download_url !== 'https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/download/' + rel.tag_name + '/' + name || !/^sha256:[0-9a-f]{64}$/.test(exe.digest)) return;
     document.getElementById('dl-btn').href = exe.browser_download_url;
