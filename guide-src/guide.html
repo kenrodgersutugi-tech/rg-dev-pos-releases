@@ -50,7 +50,7 @@
     <p>RG Devs Point of Sale — install, activate and start selling</p>
   </div>
   <img class="cover-shot" src="../docs/assets/img/till.jpg" alt="">
-  <div class="cover-foot"><span><b>RG Devs</b> · Meru, Kenya · rgdev.ke@gmail.com</span><span>Version 1.14.1 · December 2026</span></div>
+  <div class="cover-foot"><span><b>RG Devs</b> · Meru, Kenya · rgdev.ke@gmail.com</span><span>Version 1.16.0 · 29 December 2026</span></div>
 </section>
 
 <section class="chapter">
@@ -72,6 +72,7 @@
     <li>Your licence and updates</li>
     <li>At the counter and in the stockroom</li>
     <li>Cashbook and year-end review</li>
+    <li>Orders, payments and deliveries</li>
     <li>Troubleshooting and support</li>
   </ol>
   <div class="tip"><b>How it works in one sentence:</b> one computer in the shop — the <b>main computer</b> — holds all the data and runs the
@@ -278,7 +279,7 @@
 
 <section class="chapter">
   <h2>15. At the counter and in the stockroom</h2>
-  <p>Open <b>Operations</b> on the primary PC or a paired till. Staff see the tools their role permits. Give each cashier a separate login.</p>
+  <p>Open <b>Stock</b> or <b>Finance</b> on the primary PC or a paired till. Staff see the tools their role permits. Give each cashier a separate login.</p>
   <h3>Reconcile the shop till</h3>
   <ol>
     <li>Export complete trading days for the shop’s M-Pesa account. Keep the agency statement separate. Choose a file up to 5 MB, either a CSV or Excel sheet with up to 10,000 rows or an unlocked, text-based M-Pesa Business <i>All Transactions</i> PDF of up to 100 pages.</li>
@@ -296,7 +297,7 @@
 <section class="chapter">
   <h2>16. Cashbook and year-end review</h2>
   <h3>Keep agency and shop money separate</h3>
-  <p>Use <b>Operations → Cashbook</b> to record each movement once. Only enter a drawer movement when your shift is open. Enter a reason or reference so the person closing the shop can trace the cash.</p>
+  <p>Use <b>Finance → Cashbook</b> to record each movement once. Only enter a drawer movement when your shift is open. Enter a reason or reference so the person closing the shop can trace the cash.</p>
   <table>
     <tr><th>What happened</th><th>What to record</th></tr>
     <tr><td>The owner funds the agency</td><td>Owner to agency cash or e-float, according to where the money went.</td></tr>
@@ -308,7 +309,7 @@
   <p>At shift end, count physical money. Include cash repayments and deduct change, cash refunds, drawer payments and cash transferred out. Explain any shortage and ask a manager to approve it.</p>
   <h3>Count stock and save the closing report</h3>
   <ol>
-    <li>Pause trading and refresh <b>Operations → Year end</b>. Print the count sheets or download a count CSV. Use base units for each product. Leave unchecked quantities blank. Preview the CSV in Inventory before applying it.</li>
+    <li>Pause trading and refresh <b>Reports → Year end &amp; stocktake</b>. Print the count sheets or download a count CSV. Use base units for each product. Leave unchecked quantities blank. Preview the CSV in Inventory before applying it.</li>
     <li>Check customer balances by age against agreed deadlines. The report applies payments to older debts first. Review overdue customers, supplier credits and unclosed drawers.</li>
     <li>Compare the estimated profit with your books. Enter missing costs, expenses and fees once. The report includes stock reductions recorded from 1.14.1 onwards. Owner transfers and agency income stay separate.</li>
     <li>Save a snapshot, export the report and make a fresh backup. Check the test restore and keep a copy off the computer. Saving the report leaves trading open.</li>
@@ -316,7 +317,25 @@
   <div class="tip"><b>Ask Zoe</b> reads the shop records your role can access. Try “Mauzo ya leo”, then “Na jana?” or “What should I reorder?” Review pack sizes and seasonal demand before placing an order.</div>
 </section>
 <section class="chapter">
-  <h2>17. Troubleshooting and support</h2>
+  <h2>17. Orders, payments and deliveries</h2>
+  <h3>Before installing the update</h3>
+<p>Finish all open sales and check any pending payments first. Verify a fresh backup and copy it off the main PC. Install on the main PC when the shop is quiet. Reopen the POS, check the version and reload paired browsers. Some illustrations show earlier versions.</p>
+<h3>Prepare an order</h3>
+<ol><li>Add items in <b>Till</b>. Check the selling units, quantities and prices. Choose <b>Create document</b> and select <b>Quotation</b>, <b>Proforma invoice</b> or <b>Packing list</b>. Enter the client or project and save.</li>
+<li>Open <b>Sales → Sales documents</b>. Choose <b>Print / Save PDF</b> to give the client a copy. For an offer, use <b>Print packing list</b> to get a checklist from the same items.</li>
+<li>When the client accepts the offer, choose <b>Mark accepted</b>. Choose <b>Select and sell</b> on the accepted offer or a saved packing list. Review the basket and complete payment once. Documents neither reserve nor deduct stock. Selling checks availability again.</li></ol>
+<p><b>PACKING LIST — NOT PROOF OF PURCHASE</b></p>
+<p>Use the quantities and checkboxes to pack the goods. The amount is the value of the items. Verify the completed sale before releasing them.</p>
+<h3>Match a payment</h3>
+<p>Open <b>Sales → M-Pesa inbox</b> to review incoming payments. It refreshes every five seconds. At checkout choose <b>M-Pesa → Payment inbox</b> to see matches for that amount. Check the customer and code before selecting <b>Match</b>. If two customers paid the same amount, identify the right receipt first. Check a pending prompt before trying again.</p>
+<p>Confirmed prompts appear on the originating till. Direct Till or PayBill notifications require a merchant connection. Independently check each direct payment in the merchant account. An incoming notification never completes a sale.</p>
+<p>For direct payments the shop owner can open <b>Settings → M-Pesa → Direct payments</b>. Use a dedicated HTTPS hostname to forward confirmations to the local receiver on port 4783. Keep the confirmation URL private. Verify forwarding before relying on the inbox.</p>
+<h3>Make a delivery</h3>
+<p>Choose <b>Delivery</b> on the completed receipt or reopen it in <b>Sales history</b>. Add the driver, recipient and destination. Print the delivery note. Under <b>Deliveries</b> record who received the goods and just the quantities handed over now.</p>
+<p>For example, if a client buys ten bags and the first trip drops off six, record six. The note shows four outstanding. Record four on the next trip. Neither trip deducts stock a second time.</p>
+</section>
+<section class="chapter">
+  <h2>18. Troubleshooting and support</h2>
   <table>
     <tr><th>Problem</th><th>What to do</th></tr>
     <tr><td>“Already running” when opening the app</td><td>It is already open by the clock. Click its icon there. If another edition is running, quit it first.</td></tr>

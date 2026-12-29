@@ -53,6 +53,10 @@
         <p class="muted">Built with and for real Kenyan shops — general stores, hardware, chemists and clinics.</p>
       </div>
       <div class="grid grid-3">
+        <div class="card"><div class="icon" aria-hidden="true">📄</div><h3>Quotations and proformas</h3><p>Prepare a priced offer and print it for your client. Once accepted, bring the items back to the till without typing them again.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">📋</div><h3>Packing lists</h3><p>Print quantities, units, prices and totals with a checklist. The sheet is clearly marked “Not proof of purchase”. Only a completed sale changes stock.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">🚚</div><h3>Delivery notes</h3><p>Assign a driver and record each handover against the receipt. See how much of each item is still due after a partial delivery.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">📲</div><h3>M-Pesa payment inbox</h3><p>Match a waiting sale to a confirmed prompt on that till. Direct Till and PayBill notifications require a connected merchant feed and an independent payment check.</p></div>
         <div class="card"><div class="icon">⚡</div><h3>Fast till</h3><p>Scan barcodes anywhere on the till or tap products. Sell by the piece, packet, carton or kilo — stock adjusts correctly every time.</p></div>
         <div class="card"><div class="icon">📶</div><h3>Works without internet</h3><p>Keep selling on the shop network during internet outages. Online stations, M-Pesa prompts, activation and off-site services require internet.</p></div>
         <div class="card"><div class="icon">💚</div><h3>M-Pesa</h3><p>Send the payment prompt to the customer's phone with your own Daraja keys, or type the M-Pesa code. Prompted payments count only once Safaricom confirms them.</p></div>
@@ -71,6 +75,16 @@
 
   <section class="alt">
     <div class="wrap">
+      <div class="feature-row flip">
+        <div>
+          <div class="eyebrow">New in version 1.16.0</div>
+          <h2>From the first quote to the last delivery</h2>
+          <p>A customer orders ten bags of cement. Send a quotation, print the packing list and sell the order once. When the driver delivers six, the delivery note shows four still due.</p>
+          <p><strong>A packing list is not proof of purchase.</strong> Stock changes only at checkout.</p>
+          <a href="https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/tag/v1.16.0">Read the release notes</a>
+        </div>
+        <div class="shot"><img src="assets/img/packing-116.png" width="1600" height="964" alt="Two bags on a sample packing list before checkout, with quantities and total value" loading="lazy"></div>
+      </div>
       <div class="feature-row">
         <div>
           <div class="eyebrow">Reports</div>
@@ -182,8 +196,8 @@
           <div class="eyebrow" style="color:#bfe3d4">Download</div>
           <h2>RG Devs Point of Sale for Windows</h2>
           <p>Install it on the shop's main computer. Other computers don't need anything installed.</p>
-          <a id="dl-btn" class="btn btn-primary" href="https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/latest">Download for Windows</a>
-          <p class="meta" id="dl-meta">Latest version · Windows 10 and 11 (64-bit) · 117 MB</p>
+          <a id="dl-btn" class="btn btn-primary" href="https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/download/v1.16.0/RG-Dev-POS-Setup-1.16.0.exe">Download for Windows (version 1.16.0)</a>
+          <p class="meta" id="dl-meta">Version 1.16.0 · Windows 10 and 11 (64-bit) · 117 MB · 29 December 2026</p>
           <p class="meta">Unsigned Windows installer · <a href="https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/latest">Release notes and checksum</a></p>
           <p class="meta">On a phone? <a href="android.html" style="color:#fff;text-decoration:underline">Get RG Dev POS for Android</a>, with an M-Pesa agent book, staff accounts and a live view for owners.</p>
         </div>
@@ -214,7 +228,7 @@
       <details><summary>How do I check M-Pesa payments at closing?</summary><p>Import a till CSV, Excel sheet or supported M-Pesa Business PDF in Operations. Check missing receipts, amounts and dates. Review fees before posting them to profit reports.</p></details>
       <details><summary>Can I take cards or submit KRA eTIMS invoices?</summary><p>Record a reference after payment on a separate card terminal. Integrated card processing and direct eTIMS submission are unavailable in this version.</p></details>
       <details><summary>Can I send my accountant a report?</summary><p>Yes. Reports → choose the dates → Export PDF gives a branded A4 business report with sales, profit and loss, payment methods, staff and top items.</p></details>
-      <details><summary>How do updates work?</summary><p>The app downloads updates by itself and asks before installing, so it never interrupts a sale.</p></details>
+      <details><summary>How do updates work?</summary><p>Standard Windows installations download updates when online. Finish sales and make a verified backup first. Use the tray menu to install when the shop is quiet. A ready update can also install when you fully quit the app. Reload paired browsers afterwards.</p></details>
     </div>
   </section>
 </main>
@@ -234,12 +248,14 @@
 </footer>
 
 <script>
-// Point the download button straight at the newest Windows installer (falls back to the releases page).
+// Point the download button straight at the newest Windows installer (keeps the tested installer if GitHub is unavailable).
 fetch('https://api.github.com/repos/kenrodgersutugi-tech/rg-dev-pos-releases/releases/latest')
   .then((r) => (r.ok ? r.json() : Promise.reject()))
   .then((rel) => {
     const exe = (rel.assets || []).find((a) => /\.exe$/i.test(a.name));
     if (rel.draft || rel.prerelease || !/^v\d+\.\d+\.\d+$/.test(rel.tag_name) || !exe || exe.state !== 'uploaded') return;
+    const version = rel.tag_name.slice(1).split('.').map(n=>n.padStart(8,'0')).join('');
+    if (version < '1.16.0'.split('.').map(n=>n.padStart(8,'0')).join('')) return;
     const name = 'RG-Dev-POS-Setup-' + rel.tag_name.slice(1) + '.exe';
     if (exe.name !== name || exe.browser_download_url !== 'https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/download/' + rel.tag_name + '/' + name || !/^sha256:[0-9a-f]{64}$/.test(exe.digest)) return;
     document.getElementById('dl-btn').href = exe.browser_download_url;

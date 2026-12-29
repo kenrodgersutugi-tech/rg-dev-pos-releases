@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connect phones and tablets | RG Dev POS 1.15.0</title>
+<title>Connect phones and tablets | RG Dev POS 1.16.0</title>
 <meta name="description" content="Pair shop phones with your Windows till using HTTPS over local Wi-Fi or an optional Cloudflare Access connection.">
 <link rel="icon" href="favicon.ico">
 <style>
@@ -21,7 +21,7 @@ strong,code{overflow-wrap:anywhere}
 .notice{padding:15px;background:#fff4df;border-left:4px solid #d08f22;border-radius:4px}
 @media print{header,nav{display:none}body,main{background:white;color:black;font-size:10.5pt;padding:0}li{break-inside:avoid}h2{break-after:avoid}}
 </style></head>
-<body><header><div><a href="./#download">← RG Dev POS</a><span>Windows 1.15.0</span></div></header>
+<body><header><div><a href="./#download">← RG Dev POS</a><span>Windows 1.16.0</span></div></header>
 <main><nav><a href="#wifi">Shop Wi-Fi</a><a href="#online">Online access</a><a href="#support">Planning</a></nav>
 <h1>Connect a phone to RG Dev POS</h1>
 <p>The Windows primary owns the shop database and submits Daraja requests. A phone is a second till with the same role checks as a PC. Refresh reports for current totals. Keep the primary running, with sleep disabled during trading. A connection is required to read or write shop data. There is no second copy of the business in a shared cloud database. Online access exposes POS workflows and permitted exports only. Windows folders and backups are excluded.</p>
@@ -49,4 +49,6 @@ strong,code{overflow-wrap:anywhere}
 <p>Cloudflare carries requests. The PC's disk, CPU, upstream connection and backup plan determine capacity. Test peak concurrent tills and reporting on each client's hardware. Budget for the domain, connectivity, support and any seats outside the current free allowance. Exports saved to a phone are outside the app's control. Require screen locks and manage those files accordingly.</p>
 <p><a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/">Cloudflare tunnel setup</a> · <a href="https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/">Access validation</a> · <a href="https://www.cloudflare.com/plans/zero-trust-services/">Cloudflare plans</a> · <a href="https://support.apple.com/en-us/102390">Apple certificate trust</a></p>
 
+<h2>M-Pesa on a paired till</h2>
+<p>Check a prompt in the payment inbox on the till that started it. A direct Till or PayBill payment needs a separate merchant feed. Use a different HTTPS hostname forwarding only to <strong>http://127.0.0.1:4783</strong> for those confirmations. Keep the private confirmation address out of station QR codes. Check the code and amount in the merchant account before matching.</p>
 </main></body></html>
