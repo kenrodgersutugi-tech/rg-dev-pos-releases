@@ -1,0 +1,15 @@
+@font-face{font-family:Inter;src:url(../assets/type/inter-subset.woff2) format("woff2");font-weight:100 900}
+@media screen{body{font-family:Inter,-apple-system,system-ui,sans-serif;letter-spacing:-.014em}
+header{position:sticky;top:0;z-index:15;backdrop-filter:blur(25px) saturate(150%);-webkit-backdrop-filter:blur(25px) saturate(150%)}
+h1,h2{letter-spacing:-.04em}p{line-height:1.66}
+html{scroll-padding-top:90px}a,code{overflow-wrap:anywhere}
+@media(max-width:700px){header{position:static}html{scroll-padding-top:10px}}}
+@media screen{
+body{background:#f4f8fe;color:#172237}
+header,header.site-head,header.site-header{background:rgba(255,255,255,.9);color:#14213a;border-bottom:1px solid #d9e1ed}
+header a,main a,nav a{color:#1255b6}h1,h2{color:#101d32}
+main{overflow-wrap:anywhere}main.legal{padding-block:42px}main nav a{background:#e7f1ff}
+header .wrap{flex-wrap:wrap;row-gap:6px;height:auto;min-height:60px}
+}
+.topbar .home{gap:10px;font-weight:650;letter-spacing:-.035em;color:var(--primary)}
+@media(max-width:480px){table{table-layout:fixed;overflow-wrap:anywhere}th,td{padding:9px 6px}body{overflow-wrap:anywhere}}
