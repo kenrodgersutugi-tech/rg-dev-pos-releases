@@ -7,7 +7,7 @@
   <meta name="description" content="RG Devs Point of Sale: a Windows point of sale that keeps selling without internet. Till, stock, staff, M-Pesa, reports and encrypted backups. Free 14-day trial.">
   <meta property="og:title" content="RG Devs Point of Sale">
   <meta property="og:description" content="Offline point of sale for Kenyan shops: till, stock, M-Pesa, reports and backups. Free 14-day trial.">
-  <meta property="og:image" content="assets/img/till.jpg">
+  <meta property="og:image" content="https://kenrodgersutugi-tech.github.io/rg-dev-pos-releases/assets/img/till-116.webp">
   <link rel="icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="assets/img/icon-192.png">
   <link rel="stylesheet" href="assets/style.css">
@@ -41,7 +41,7 @@
         </div>
         <div class="badges"><span class="badge">Works offline</span><span class="badge">M-Pesa</span><span class="badge">Windows 10 &amp; 11</span><span class="badge">14 days free</span></div>
       </div>
-      <div class="shot"><img src="assets/img/till.webp" width="1600" height="1000" alt="The till: products on the left, the sale on the right, total KES 375" loading="eager"></div>
+      <div class="shot"><img src="assets/img/till-116.webp" width="1600" height="964" alt="Midnight Emerald checkout with the current sale and the total in Kenyan shillings" loading="eager"></div>
     </div>
   </section>
 
@@ -97,7 +97,7 @@
             <li><b>Export PDF:</b> a branded A4 business report with your logo, ready to print, email or file.</li>
           </ul>
         </div>
-        <div class="shot"><img src="assets/img/reports.webp" width="1600" height="1000" alt="Reports: sales 4,220, gross profit 1,158, sales by payment method and top items" loading="lazy"></div>
+        <div class="shot"><img src="assets/img/reports-116.webp" width="1600" height="964" alt="Report studio with sales, gross profit, comparisons and payment methods" loading="lazy"></div>
       </div>
       <div class="feature-row flip">
         <div>
@@ -157,7 +157,7 @@
             <li><b>Hardware &amp; trade:</b> wholesale price lists, customer credit accounts with limits, till open/close with cash count.</li>
           </ul>
         </div>
-        <div class="shot"><img src="assets/img/inventory.webp" width="1600" height="1000" alt="Inventory list with stock levels and prices" loading="lazy"></div>
+        <div class="shot"><img src="assets/img/inventory-116.webp" width="1600" height="964" alt="Products with stock levels, units and prices" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -253,15 +253,16 @@
 fetch('https://api.github.com/repos/kenrodgersutugi-tech/rg-dev-pos-releases/releases/latest')
   .then((r) => (r.ok ? r.json() : Promise.reject()))
   .then((rel) => {
-    const exe = (rel.assets || []).find((a) => /\.exe$/i.test(a.name));
-    if (rel.draft || rel.prerelease || !/^v\d+\.\d+\.\d+$/.test(rel.tag_name) || !exe || exe.state !== 'uploaded') return;
+    if (rel.draft !== false || rel.prerelease !== false || !/^v(0|[1-9]\d{0,5})(\.(0|[1-9]\d{0,5})){2}$/.test(rel.tag_name) || !Array.isArray(rel.assets) || typeof rel.published_at !== 'string' || !Number.isFinite(Date.parse(rel.published_at))) return;
     const version = rel.tag_name.slice(1).split('.').map(n=>n.padStart(8,'0')).join('');
     if (version < '1.16.1'.split('.').map(n=>n.padStart(8,'0')).join('')) return;
     const name = 'RG-Dev-POS-Setup-' + rel.tag_name.slice(1) + '.exe';
-    if (exe.name !== name || exe.browser_download_url !== 'https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/download/' + rel.tag_name + '/' + name || !/^sha256:[0-9a-f]{64}$/.test(exe.digest)) return;
+    const installers = rel.assets.filter(a => a?.name === name);
+    const exe = installers[0];
+    if (installers.length !== 1 || exe.state !== 'uploaded' || !Number.isSafeInteger(exe.size) || exe.size < 1048576 || exe.browser_download_url !== 'https://github.com/kenrodgersutugi-tech/rg-dev-pos-releases/releases/download/' + rel.tag_name + '/' + name || !/^sha256:[0-9a-f]{64}$/.test(exe.digest)) return;
     document.getElementById('dl-btn').href = exe.browser_download_url;
     document.getElementById('dl-btn').textContent = 'Download for Windows (' + rel.tag_name.replace(/^v/, 'version ') + ')';
-    document.getElementById('dl-meta').textContent = 'Windows 10 and 11 (64-bit) · ' + Math.round(exe.size / 1048576) + ' MB · released ' + new Date(rel.published_at).toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('dl-meta').textContent = 'Windows 10 and 11 (64-bit) · ' + Math.round(exe.size / 1048576) + ' MB · released ' + new Date(rel.published_at).toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Nairobi' });
   })
   .catch(() => {});
 </script>
